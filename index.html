@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Clash</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <div id="app">
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+            <h1 class="logo">Color Clash</h1>
+            <p class="subtitle">Match the <span class="highlight">COLOR</span> not the word!</p>
+
+            <div class="instructions">
+                <div class="instruction-item">
+                    <span class="key"><i class="ph-bold ph-arrow-left"></i></span>
+                    <span>NO MATCH</span>
+                </div>
+                <div class="instruction-item">
+                    <span class="key"><i class="ph-bold ph-arrow-right"></i></span>
+                    <span>MATCH</span>
+                </div>
+            </div>
+
+            <button id="start-btn" class="btn primary">START GAME</button>
+            <button id="leaderboard-btn" class="btn secondary">LEADERBOARD</button>
+        </section>
+
+        <section id="game-screen" class="screen">
+            <div class="hud">
+                <div class="timer-box">TIME: <span id="timer">60</span>s</div>
+                <div class="score-box">SCORE: <span id="score">0</span></div>
+            </div>
+
+            <div class="challenge-container">
+                <div class="card left-card">
+                    <span class="label">READ THIS</span>
+                    <h2 id="left-word">RED</h2>
+                </div>
+
+                <div class="vs">VS</div>
+
+                <div class="card right-card">
+                    <span class="label">MATCH COLOR</span>
+                    <h2 id="right-word">BLUE</h2>
+                </div>
+            </div>
+
+            <div class="controls-hint hidden-mobile">
+                <button id="btn-no" class="control-btn"><i class="ph-bold ph-arrow-left"></i> NO</button>
+                <button id="btn-yes" class="control-btn">YES <i class="ph-bold ph-arrow-right"></i></button>
+            </div>
+
+            <div id="feedback-overlay"></div>
+        </section>
+
+        <section id="leaderboard-screen" class="screen">
+            <h2>TOP SCORES</h2>
+            <ul id="scores-list"></ul>
+            <button id="home-btn" class="btn secondary">BACK TO MENU</button>
+        </section>
+
+        <div id="game-over-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>TIME'S UP!</h2>
+                <div class="final-score">Score: <span id="final-score-display">0</span></div>
+                <input type="text" id="player-name" placeholder="Enter your name" maxlength="10">
+                <button id="save-score-btn" class="btn primary">SAVE SCORE</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="leaderboard.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
